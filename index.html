@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bookista</title>
+<link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+<svg style="display:none">
+  <symbol id="book-logo" viewBox="0 0 40 40">
+    <rect x="4" y="12" width="32" height="22" rx="3" fill="#C4855A"/>
+    <rect x="4" y="12" width="16" height="22" rx="2" fill="#D4A24C"/>
+    <rect x="20" y="12" width="16" height="22" rx="2" fill="#E8C880"/>
+    <line x1="20" y1="12" x2="20" y2="34" stroke="#3B2314" stroke-width="1.5"/>
+    <path d="M10 8 Q12 4 14 6 Q16 4 18 7" stroke="#C4855A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <path d="M22 7 Q24 3 26 5 Q28 3 30 6" stroke="#D4A24C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <circle cx="12" cy="7" r="1" fill="#F0A060"/>
+    <circle cx="26" cy="6" r="1" fill="#E8B850"/>
+  </symbol>
+</svg>
+
+<!-- MAIN PAGE  -->
+<div id="main-page" class="page active">
+<nav>
+  <div class="logo-wrap" id="logo-main">
+    <svg class="logo-svg"><use href="#book-logo"/></svg>
+    <span class="logo-text">Bookista</span>
+  </div>
+  <div class="nav-links">
+    <a id="nav-home">Home</a>
+    <a id="nav-categories">Categories</a>
+    <a id="nav-about">About</a>
+    <a id="nav-contact">Contact</a>
+    <a id="nav-favorites">❤️ Favoris</a>
+    <a id="nav-cart">🛒 Panier</a>
+    <a id="main-auth-link">👤 Connexion</a>
+  </div>
+</nav>
+
+<section id="home">
+  <div class="home-text">
+    <p class="tagline">Your literary sanctuary</p>
+    <h1>For all your<br>reading needs</h1>
+    <p class="home-desc">Step out of the rush and into a world where time slows down. We curate more than just books — we craft sanctuaries for dreamers, thinkers, and story-lovers.</p>
+    <button class="btn" id="btn-discover">Discover More</button>
+  </div>
+  <div class="home-img">
+    <img src="img/bookh.png" alt="Bookista">
+  </div>
+</section>
+
+<section id="categories">
+  <h2 class="section-title">Browse Categories</h2>
+
+  <!-- Barre de recherche -->
+  <div style="display:flex;gap:12px;margin-bottom:40px;">
+    <input id="search-input" type="text"
+      placeholder="🔍 Rechercher par titre, auteur ou catégorie..."
+      style="flex:1;padding:12px 16px;border:1px solid #D8C8B8;border-radius:4px;font-size:15px;font-family:'Lato',sans-serif;">
+    <button class="btn" id="btn-search">Rechercher</button>
+  </div>
+  <div id="search-results" class="cat-grid" style="margin-bottom:32px;"></div>
+
+  <div class="cat-grid">
+    <div class="cat-card" id="cat-scifi">
+      <div class="cat-icon"><img src="img/sc f.png" alt="Science Fiction"></div>
+      <h3>Science Fiction</h3>
+      <p>Future worlds, alien encounters, and tech beyond imagination.</p>
+    </div>
+    <div class="cat-card" id="cat-mystery">
+      <div class="cat-icon"><img src="img/my.jpg" alt="Mystery"></div>
+      <h3>Mystery & Thriller</h3>
+      <p>Clues hidden in plain sight — can you solve it before the final page?</p>
+    </div>
+    <div class="cat-card" id="cat-history">
+      <div class="cat-icon"><img src="img/hist.png" alt="History"></div>
+      <h3>History</h3>
+      <p>Tales of kings, battles, and legends where history reads like an epic saga.</p>
+    </div>
+    <div class="cat-card" id="cat-horror">
+      <div class="cat-icon"><img src="img/horror.jpg" alt="Horror"></div>
+      <h3>Horror</h3>
+      <p>Dark nights and creeping fears — dare you turn the next page?</p>
+    </div>
+    <div class="cat-card" id="cat-romance">
+      <div class="cat-icon"><img src="img/roma.jpg" alt="Romance"></div>
+      <h3>Romance</h3>
+      <p>Heartbeats, stolen glances, and love that changes everything.</p>
+    </div>
+    <div class="cat-card" id="cat-biography">
+      <div class="cat-icon"><img src="img/biog.jpg" alt="Biography"></div>
+      <h3>Biography & Memoir</h3>
+      <p>Real lives, real struggles, real triumphs — the most inspiring stories.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <h2 class="section-title">About Us</h2>
+      <p>Welcome to <strong style="color:var(--gold)">Bookista</strong> — your neighborhood escape into stories. Discover curated picks across every genre, from page-turning thrillers to timeless classics.</p>
+      <button class="btn btn-outline" id="btn-learn-more">Learn More</button>
+    </div>
+    <div class="about-deco">📖</div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact Us</h2>
+  <p class="contact-sub">Have questions or suggestions? We'd love to hear from you!</p>
+  <form class="contact-form" id="contact-form">
+    <label>Name</label><input type="text" id="contact-name" placeholder="Your name" required>
+    <label>Email</label><input type="email" id="contact-email" placeholder="Your email" required>
+    <label>Message</label><textarea id="contact-message" rows="5" placeholder="Your message here..." required></textarea>
+    <input type="submit" value="Send Message" class="btn" id="btn-send">
+  </form>
+</section>
+<footer><p>© 2026 Bookista — All rights reserved.</p></footer>
+</div>
+
+<!-- HOMEMORE PAGE  -->
+<div id="homemore-page" class="page">
+<nav>
+  <div class="logo-wrap" id="logo-homemore">
+    <svg class="logo-svg"><use href="#book-logo"/></svg>
+    <span class="logo-text">Bookista</span>
+  </div>
+  <div class="nav-links">
+    <a id="nav-homemore-home">Home</a>
+    <a id="nav-homemore-auth">👤 Connexion</a>
+  </div>
+</nav>
+<div class="subpage">
+  <span class="back-btn" id="back-homemore">← Back to Home</span>
+  <h1>How We Bring the Bookstore to You</h1>
+  <div class="subpage-content">
+    <div class="subpage-text">
+      <p>Since we don't have physical aisles for you to wander, we've built a digital experience that feels just as personal. Here is what you can expect from Bookista:</p>
+      <ul>
+        <li><strong>Hand-Picked Collections:</strong> No algorithms here. Our team reads every recommendation to ensure it sparks joy or provokes thought.</li>
+        <li><strong>Gift-Ready Packaging:</strong> Every order is wrapped with care, including a handwritten note option — the perfect gift for the reader in your life.</li>
+        <li><strong>Virtual Community:</strong> Join our monthly newsletter for exclusive author interviews, reading challenges, and access to our online book club.</li>
+      </ul>
+      <p class="highlight">"We believe the magic of a bookstore isn't in the building — it's in the connection between the reader and the story."</p>
+      <p style="text-align:center;font-family:'Playfair Display',serif;font-size:18px;color:var(--brown-mid);margin-top:8px;">Let us help you find yours.</p>
+    </div>
+    <div class="subpage-img">
+      <img src="img/bring.png" alt="Bookista digital library">
+    </div>
+  </div>
+</div>
+<footer><p>© 2026 Bookista — All rights reserved.</p></footer>
+</div>
+
+<!--  ABOUT PAGE  -->
+<div id="about-page" class="page">
+<nav>
+  <div class="logo-wrap" id="logo-about">
+    <svg class="logo-svg"><use href="#book-logo"/></svg>
+    <span class="logo-text">Bookista</span>
+  </div>
+  <div class="nav-links">
+    <a id="nav-about-home">Home</a>
+    <a id="nav-about-auth">👤 Connexion</a>
+  </div>
+</nav>
+<div class="subpage">
+  <span class="back-btn" id="back-about">← Back to Home</span>
+  <h1>About Us</h1>
+  <div class="subpage-content">
+    <div class="subpage-text">
+      <p>Founded in 2026, <strong>Bookista</strong> was born from a simple belief: that every book holds a world waiting to be explored, and every reader deserves a personal guide — even from afar.</p>
+      <p>Unlike the impersonal, algorithm-driven suggestions of giant retailers, our picks are hand-selected by passionate bibliophiles who live and breathe literature.</p>
+      <p>Our mission is to keep the magic of physical books alive in a digital age.</p>
+      <p class="highlight">"No crowded aisles, no cold algorithms — just the joy of discovery, delivered."</p>
+    </div>
+    <div class="subpage-img">
+      <img src="img/logo.png" alt="Bookista logo">
+    </div>
+  </div>
+</div>
+<footer><p>© 2026 Bookista — All rights reserved.</p></footer>
+</div>
+
+<!-- AUTH PAGE -->
+<div id="auth-page" class="page">
+<nav>
+  <div class="logo-wrap" id="logo-auth">
+    <svg class="logo-svg"><use href="#book-logo"/></svg>
+    <span class="logo-text">Bookista</span>
+  </div>
+  <div class="nav-links">
+    <a id="nav-auth-home">Home</a>
+  </div>
+</nav>
+<div class="subpage" style="max-width:500px;margin:0 auto;">
+  <span class="back-btn" id="back-auth">← Back to Home</span>
+  <h1>Mon Compte</h1>
+  <div style="display:flex;gap:16px;margin-bottom:32px;">
+    <button class="btn" id="tab-login">Se connecter</button>
+    <button class="btn btn-outline" id="tab-register">Créer un compte</button>
+  </div>
+  <div id="login-tab">
+    <label style="font-weight:700;color:var(--brown-mid);">Email</label><br>
+    <input type="email" id="login-email" placeholder="votre@email.com"
+      style="width:100%;padding:10px;margin:8px 0 16px;border:1px solid #D8C8B8;border-radius:4px;font-size:15px;"><br>
+    <label style="font-weight:700;color:var(--brown-mid);">Mot de passe</label><br>
+    <input type="password" id="login-password" placeholder="••••••••"
+      style="width:100%;padding:10px;margin:8px 0 24px;border:1px solid #D8C8B8;border-radius:4px;font-size:15px;"><br>
+    <button class="btn" style="width:100%" id="btn-login">Se connecter</button>
+  </div>
+  <div id="register-tab" style="display:none;">
+    <label style="font-weight:700;color:var(--brown-mid);">Nom d'utilisateur</label><br>
+    <input type="text" id="reg-username" placeholder="Votre nom"
+      style="width:100%;padding:10px;margin:8px 0 16px;border:1px solid #D8C8B8;border-radius:4px;font-size:15px;"><br>
+    <label style="font-weight:700;color:var(--brown-mid);">Email</label><br>
+    <input type="email" id="reg-email" placeholder="votre@email.com"
+      style="width:100%;padding:10px;margin:8px 0 16px;border:1px solid #D8C8B8;border-radius:4px;font-size:15px;"><br>
+    <label style="font-weight:700;color:var(--brown-mid);">Mot de passe</label><br>
+    <input type="password" id="reg-password" placeholder="••••••••"
+      style="width:100%;padding:10px;margin:8px 0 24px;border:1px solid #D8C8B8;border-radius:4px;font-size:15px;"><br>
+    <button class="btn" style="width:100%" id="btn-register">Créer mon compte</button>
+  </div>
+</div>
+<footer><p>© 2026 Bookista — All rights reserved.</p></footer>
+</div>
+
+<!--FAVORITES PAGE -->
+<div id="favorites-page" class="page">
+<nav>
+  <div class="logo-wrap" id="logo-favorites">
+    <svg class="logo-svg"><use href="#book-logo"/></svg>
+    <span class="logo-text">Bookista</span>
+  </div>
+  <div class="nav-links">
+    <a id="nav-favorites-home">Home</a>
+    <a id="nav-favorites-logout">Se déconnecter</a>
+  </div>
+</nav>
+<div class="subpage">
+  <span class="back-btn" id="back-favorites">← Back to Home</span>
+  <h1>❤️ Mes Favoris</h1>
+  <div id="favorites-list" class="cat-grid" style="margin-top:24px;">
+    <p style="color:var(--text-light)">Chargement...</p>
+  </div>
+</div>
+<footer><p>© 2026 Bookista — All rights reserved.</p></footer>
+</div>
+
+<!--  CART PAGE  -->
+<div id="cart-page" class="page">
+<nav>
+  <div class="logo-wrap" id="logo-cart">
+    <svg class="logo-svg"><use href="#book-logo"/></svg>
+    <span class="logo-text">Bookista</span>
+  </div>
+  <div class="nav-links">
+    <a id="nav-cart-home">Home</a>
+    <a id="nav-cart-logout">Se déconnecter</a>
+  </div>
+</nav>
+<div class="subpage">
+  <span class="back-btn" id="back-cart">← Back to Home</span>
+  <h1>🛒 Mon Panier</h1>
+  <div id="cart-list" style="margin-top:16px;">
+    <p style="color:var(--text-light)">Chargement...</p>
+  </div>
+  <div id="cart-total" style="font-family:'Playfair Display',serif;font-size:22px;color:var(--brown-dark);margin-top:24px;font-weight:700;"></div>
+</div>
+<footer><p>© 2026 Bookista — All rights reserved.</p></footer>
+</div>
+
+<!--  SCIENCE FICTION PAGE  -->
+<div id="scifi-page" class="page">
+<div class="cat-page">
+  <div class="cat-bg" style="background:linear-gradient(135deg,#050518 0%,#0d0d30 40%,#1a0a35 100%)"></div>
+  <nav class="cat-page-nav">
+    <div class="logo-wrap" id="logo-scifi">
+      <svg class="logo-svg"><use href="#book-logo"/></svg>
+      <span class="logo-text">Bookista</span>
+    </div>
+    <span class="back-btn" id="back-scifi">← Back to Home</span>
+  </nav>
+  <h1 class="cat-page-title">🚀 Science Fiction</h1>
+  <p class="cat-page-sub">Available Books</p>
+  <div class="books-grid">
+    <div class="book-card" data-id="1">
+      <img src="img/dune.jpg"><h2>Dune</h2><h3>Set on the desert planet Arrakis, young Paul Atreides faces betrayal in an epic saga.</h3><p class="price">$19.99</p>
+      <button class="btn-buy" data-action="cart" data-book="1">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="1">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="2">
+      <img src="img/out of the loop.jpg"><h2>Out of the Loop</h2><h3>She spent two years in a time loop. Now she's ready to solve a murder.</h3><p class="price">$12.99</p>
+      <button class="btn-buy" data-action="cart" data-book="2">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="2">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="3">
+      <img src="img/hungerg.jpg"><h2>The Hunger Games</h2><h3>In the ruins of North America, a deadly game is broadcast live.</h3><p class="price">$14.99</p>
+      <button class="btn-buy" data-action="cart" data-book="3">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="3">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="4">
+      <img src="img/themartian.jpg"><h2>The Martian</h2><h3>Stranded alone on Mars, Mark Watney must find a way to survive.</h3><p class="price">$11.99</p>
+      <button class="btn-buy" data-action="cart" data-book="4">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="4">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="5">
+      <img src="img/neurom.jpg"><h2>Neuromancer</h2><h3>A washed-up hacker is hired for one last job — crack an impossible AI.</h3><p class="price">$13.99</p>
+      <button class="btn-buy" data-action="cart" data-book="5">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="5">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="6">
+      <img src="img/divergent.jpg"><h2>Divergent</h2><h3>One terrible choice changes sixteen-year-old Tris's world forever.</h3><p class="price">$15.99</p>
+      <button class="btn-buy" data-action="cart" data-book="6">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="6">❤️ Favori</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MYSTERY PAGE  -->
+<div id="mystery-page" class="page">
+<div class="cat-page">
+  <div class="cat-bg" style="background:linear-gradient(135deg,#0a0505 0%,#1e0808 50%,#120404 100%)"></div>
+  <nav class="cat-page-nav">
+    <div class="logo-wrap" id="logo-mystery">
+      <svg class="logo-svg"><use href="#book-logo"/></svg>
+      <span class="logo-text">Bookista</span>
+    </div>
+    <span class="back-btn" id="back-mystery">← Back to Home</span>
+  </nav>
+  <h1 class="cat-page-title">🔍 Mystery & Thriller</h1>
+  <p class="cat-page-sub">Available Books</p>
+  <div class="books-grid">
+    <div class="book-card" data-id="7">
+      <img src="img/thentherewerenone.jpg"><h2>And Then There Were None</h2><h3>Ten strangers on an isolated island — murdered one by one.</h3><p class="price">$12.99</p>
+      <button class="btn-buy" data-action="cart" data-book="7">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="7">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="8">
+      <img src="img/thesilentp.jpg"><h2>The Silent Patient</h2><h3>A painter shoots her husband and never speaks again.</h3><p class="price">$14.99</p>
+      <button class="btn-buy" data-action="cart" data-book="8">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="8">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="9">
+      <img src="img/gonegirl.jpg"><h2>Gone Girl</h2><h3>On their anniversary, Amy disappears. Dark secrets are revealed.</h3><p class="price">$16.99</p>
+      <button class="btn-buy" data-action="cart" data-book="9">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="9">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="10">
+      <img src="img/biglittlelies.jpg"><h2>Big Little Lies</h2><h3>Three mothers' lives unravel toward a deadly school trivia night.</h3><p class="price">$15.99</p>
+      <button class="btn-buy" data-action="cart" data-book="10">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="10">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="11">
+      <img src="img/howtogetawaywithm.jpg"><h2>How to Get Away with Murder</h2><h3>A Scotland Yard detective hunts the author of a deadly self-help book.</h3><p class="price">$18.99</p>
+      <button class="btn-buy" data-action="cart" data-book="11">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="11">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="12">
+      <img src="img/herlastb.jpg"><h2>Her Last Breath</h2><h3>A woman wakes with no memory of the night before.</h3><p class="price">$16.99</p>
+      <button class="btn-buy" data-action="cart" data-book="12">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="12">❤️ Favori</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!--  HISTORY PAGE  -->
+<div id="history-page" class="page">
+<div class="cat-page">
+  <div class="cat-bg" style="background:linear-gradient(135deg,#1a0e04 0%,#2e1a08 50%,#241406 100%)"></div>
+  <nav class="cat-page-nav">
+    <div class="logo-wrap" id="logo-history">
+      <svg class="logo-svg"><use href="#book-logo"/></svg>
+      <span class="logo-text">Bookista</span>
+    </div>
+    <span class="back-btn" id="back-history">← Back to Home</span>
+  </nav>
+  <h1 class="cat-page-title">⚔️ History</h1>
+  <p class="cat-page-sub">Available Books</p>
+  <div class="books-grid">
+    <div class="book-card" data-id="18">
+      <img src="img/diary.jpg"><h2>The Diary of a Young Girl</h2><h3>Anne Frank's diary entries during her time in hiding from the Nazis.</h3><p class="price">$13.50</p>
+      <button class="btn-buy" data-action="cart" data-book="18">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="18">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="19">
+      <img src="img/guns.jpg"><h2>Guns, Germs, and Steel</h2><h3>Why did some civilizations conquer others? Geography holds the answer.</h3><p class="price">$12.99</p>
+      <button class="btn-buy" data-action="cart" data-book="19">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="19">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="20">
+      <img src="img/histo.jpg"><h2>The Histories</h2><h3>The epic war between Greeks and Persians.</h3><p class="price">$14.99</p>
+      <button class="btn-buy" data-action="cart" data-book="20">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="20">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="21">
+      <img src="img/hiroshima.jpg"><h2>Hiroshima</h2><h3>A detailed account of the atomic bombing and its aftermath.</h3><p class="price">$13.99</p>
+      <button class="btn-buy" data-action="cart" data-book="21">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="21">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="22">
+      <img src="img/spqr.jpg"><h2>SPQR</h2><h3>A comprehensive look at Rome's rise and the lives of everyday citizens.</h3><p class="price">$12.60</p>
+      <button class="btn-buy" data-action="cart" data-book="22">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="22">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="23">
+      <img src="img/sapiens.jpg"><h2>Sapiens</h2><h3>A brief history of humankind from Homo sapiens to today.</h3><p class="price">$16.99</p>
+      <button class="btn-buy" data-action="cart" data-book="23">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="23">❤️ Favori</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!--  HORROR PAGE  -->
+<div id="horror-page" class="page">
+<div class="cat-page">
+  <div class="cat-bg" style="background:linear-gradient(135deg,#020202 0%,#100404 50%,#080202 100%)"></div>
+  <nav class="cat-page-nav">
+    <div class="logo-wrap" id="logo-horror">
+      <svg class="logo-svg"><use href="#book-logo"/></svg>
+      <span class="logo-text">Bookista</span>
+    </div>
+    <span class="back-btn" id="back-horror">← Back to Home</span>
+  </nav>
+  <h1 class="cat-page-title">👁️ Horror</h1>
+  <p class="cat-page-sub">Available Books</p>
+  <div class="books-grid">
+    <div class="book-card" data-id="30">
+      <img src="img/the shining.jpg"><h2>The Shining</h2><h3>An isolated hotel. A sinister presence. A family's nightmare.</h3><p class="price">$12.99</p>
+      <button class="btn-buy" data-action="cart" data-book="30">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="30">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="31">
+      <img src="img/dracula.jpg"><h2>Dracula</h2><h3>Count Dracula spreads the undead curse from Transylvania to England.</h3><p class="price">$11.99</p>
+      <button class="btn-buy" data-action="cart" data-book="31">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="31">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="32">
+      <img src="img/wehavealways.jpg"><h2>We Have Always Lived in the Castle</h2><h3>A family's isolation and dark secrets in this psychological classic.</h3><p class="price">$8.99</p>
+      <button class="btn-buy" data-action="cart" data-book="32">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="32">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="33">
+      <img src="img/birdbox.jpg"><h2>Bird Box</h2><h3>Something unseen drives people to deadly violence. Close your eyes.</h3><p class="price">$11.00</p>
+      <button class="btn-buy" data-action="cart" data-book="33">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="33">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="34">
+      <img src="img/howtok.jpg"><h2>How to Kill a Guy in Ten Dates</h2><h3>A darkly comedic thriller about eliminating a romantic interest.</h3><p class="price">$10.50</p>
+      <button class="btn-buy" data-action="cart" data-book="34">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="34">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="35">
+      <img src="img/thebody.jpg"><h2>The Body</h2><h3>A psychological thriller about a young man's disturbing journey.</h3><p class="price">$15.00</p>
+      <button class="btn-buy" data-action="cart" data-book="35">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="35">❤️ Favori</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!--  ROMANCE PAGE -->
+<div id="romance-page" class="page">
+<div class="cat-page">
+  <div class="cat-bg" style="background:linear-gradient(135deg,#200810 0%,#38101e 50%,#280c18 100%)"></div>
+  <nav class="cat-page-nav">
+    <div class="logo-wrap" id="logo-romance">
+      <svg class="logo-svg"><use href="#book-logo"/></svg>
+      <span class="logo-text">Bookista</span>
+    </div>
+    <span class="back-btn" id="back-romance">← Back to Home</span>
+  </nav>
+  <h1 class="cat-page-title">💌 Romance</h1>
+  <p class="cat-page-sub">Available Books</p>
+  <div class="books-grid">
+    <div class="book-card" data-id="36">
+      <img src="img/icebreaker.jpg"><h2>Icebreaker</h2><h3>A figure skater and a hockey captain collide in more ways than one.</h3><p class="price">$15.99</p>
+      <button class="btn-buy" data-action="cart" data-book="36">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="36">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="37">
+      <img src="img/spanishl.jpg"><h2>The Spanish Love Deception</h2><h3>Catalina needs a fake boyfriend for her sister's wedding.</h3><p class="price">$16.99</p>
+      <button class="btn-buy" data-action="cart" data-book="37">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="37">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="38">
+      <img src="img/mebeforeyou.jpg"><h2>Me Before You</h2><h3>They had nothing in common until love gave them everything to lose.</h3><p class="price">$17.60</p>
+      <button class="btn-buy" data-action="cart" data-book="38">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="38">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="39">
+      <img src="img/toalltheboys.jpg"><h2>To All the Boys I've Loved Before</h2><h3>Lara Jean's secret love letters get mailed out.</h3><p class="price">$13.99</p>
+      <button class="btn-buy" data-action="cart" data-book="39">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="39">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="40">
+      <img src="img/racingh.jpg"><h2>Racing Hearts</h2><h3>A competitive rower must train with a hometown coach for Olympic dreams.</h3><p class="price">$11.99</p>
+      <button class="btn-buy" data-action="cart" data-book="40">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="40">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="41">
+      <img src="img/backtoyou.jpg"><h2>And Now, Back to You</h2><h3>A heartwarming tale of love and second chances.</h3><p class="price">$12.00</p>
+      <button class="btn-buy" data-action="cart" data-book="41">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="41">❤️ Favori</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!--  BIOGRAPHY PAGE -->
+<div id="biography-page" class="page">
+<div class="cat-page">
+  <div class="cat-bg" style="background:linear-gradient(135deg,#060e14 0%,#0e1e2c 50%,#081018 100%)"></div>
+  <nav class="cat-page-nav">
+    <div class="logo-wrap" id="logo-biography">
+      <svg class="logo-svg"><use href="#book-logo"/></svg>
+      <span class="logo-text">Bookista</span>
+    </div>
+    <span class="back-btn" id="back-biography">← Back to Home</span>
+  </nav>
+  <h1 class="cat-page-title">✍️ Biography & Memoir</h1>
+  <p class="cat-page-sub">Available Books</p>
+  <div class="books-grid">
+    <div class="book-card" data-id="24">
+      <img src="img/educated.jpg"><h2>Educated</h2><h3>A young woman earns a PhD from Cambridge against all odds.</h3><p class="price">$13.00</p>
+      <button class="btn-buy" data-action="cart" data-book="24">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="24">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="25">
+      <img src="img/the glass castle.jpg"><h2>The Glass Castle</h2><h3>A memoir of a difficult childhood and a journey to education.</h3><p class="price">$13.99</p>
+      <button class="btn-buy" data-action="cart" data-book="25">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="25">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="26">
+      <img src="img/bornacrime.jpg"><h2>Born a Crime</h2><h3>Trevor Noah's coming-of-age during the twilight of apartheid.</h3><p class="price">$12.99</p>
+      <button class="btn-buy" data-action="cart" data-book="26">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="26">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="27">
+      <img src="img/stevejobs.jpg"><h2>Steve Jobs</h2><h3>The definitive biography of Apple's late co-founder.</h3><p class="price">$17.99</p>
+      <button class="btn-buy" data-action="cart" data-book="27">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="27">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="28">
+      <img src="img/elonmusk.jpg"><h2>Elon Musk</h2><h3>The biography of the entrepreneur behind SpaceX and Tesla.</h3><p class="price">$17.60</p>
+      <button class="btn-buy" data-action="cart" data-book="28">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="28">❤️ Favori</button>
+    </div>
+    <div class="book-card" data-id="29">
+      <img src="img/einstein.jpg"><h2>Einstein</h2><h3>The story of Albert Einstein's life and contributions to science.</h3><p class="price">$13.99</p>
+      <button class="btn-buy" data-action="cart" data-book="29">🛒 Buy now</button>
+      <button class="btn-fav" data-action="fav" data-book="29">❤️ Favori</button>
+    </div>
+  </div>
+</div>
+</div>
+<!-- JAVASCRIPT -->
+<script>
+// BOOK DATABASE - All books in JavaScript (replaces PHP backend)
+const BOOKS_DB = [
+  { id: 1, title: "Dune", author: "Frank Herbert", price: 19.99, image: "dune.jpg", category: "Science Fiction" },
+  { id: 2, title: "Out of the Loop", author: "Katie Siegel", price: 12.99, image: "out of the loop.jpg", category: "Science Fiction" },
+  { id: 3, title: "The Hunger Games", author: "Suzanne Collins", price: 14.99, image: "hungerg.jpg", category: "Science Fiction" },
+  { id: 4, title: "The Martian", author: "Andy Weir", price: 11.99, image: "themartian.jpg", category: "Science Fiction" },
+  { id: 5, title: "Neuromancer", author: "William Gibson", price: 13.99, image: "neurom.jpg", category: "Science Fiction" },
+  { id: 6, title: "Divergent", author: "Veronica Roth", price: 15.99, image: "divergent.jpg", category: "Science Fiction" },
+  { id: 7, title: "And Then There Were None", author: "Agatha Christie", price: 12.99, image: "thentherewerenone.jpg", category: "Mystery" },
+  { id: 8, title: "The Silent Patient", author: "Alex Michaelides", price: 14.99, image: "thesilentp.jpg", category: "Mystery" },
+  { id: 9, title: "Gone Girl", author: "Gillian Flynn", price: 16.99, image: "gonegirl.jpg", category: "Mystery" },
+  { id: 10, title: "Big Little Lies", author: "Liane Moriarty", price: 15.99, image: "biglittlelies.jpg", category: "Mystery" },
+  { id: 11, title: "How to Get Away with Murder", author: "John Smith", price: 18.99, image: "howtogetawaywithm.jpg", category: "Mystery" },
+  { id: 12, title: "Her Last Breath", author: "Jane Doe", price: 16.99, image: "herlastb.jpg", category: "Mystery" },
+  { id: 18, title: "The Diary of a Young Girl", author: "Anne Frank", price: 13.50, image: "diary.jpg", category: "History" },
+  { id: 19, title: "Guns, Germs, and Steel", author: "Jared Diamond", price: 12.99, image: "guns.jpg", category: "History" },
+  { id: 20, title: "The Histories", author: "Herodotus", price: 14.99, image: "histo.jpg", category: "History" },
+  { id: 21, title: "Hiroshima", author: "John Hersey", price: 13.99, image: "hiroshima.jpg", category: "History" },
+  { id: 22, title: "SPQR", author: "Mary Beard", price: 12.60, image: "spqr.jpg", category: "History" },
+  { id: 23, title: "Sapiens", author: "Yuval Noah Harari", price: 16.99, image: "sapiens.jpg", category: "History" },
+  { id: 24, title: "Educated", author: "Tara Westover", price: 13.00, image: "educated.jpg", category: "Biography" },
+  { id: 25, title: "The Glass Castle", author: "Jeannette Walls", price: 13.99, image: "the glass castle.jpg", category: "Biography" },
+  { id: 26, title: "Born a Crime", author: "Trevor Noah", price: 12.99, image: "bornacrime.jpg", category: "Biography" },
+  { id: 27, title: "Steve Jobs", author: "Walter Isaacson", price: 17.99, image: "stevejobs.jpg", category: "Biography" },
+  { id: 28, title: "Elon Musk", author: "Ashlee Vance", price: 17.60, image: "elonmusk.jpg", category: "Biography" },
+  { id: 29, title: "Einstein", author: "Walter Isaacson", price: 13.99, image: "einstein.jpg", category: "Biography" },
+  { id: 30, title: "The Shining", author: "Stephen King", price: 12.99, image: "the shining.jpg", category: "Horror" },
+  { id: 31, title: "Dracula", author: "Bram Stoker", price: 11.99, image: "dracula.jpg", category: "Horror" },
+  { id: 32, title: "We Have Always Lived in the Castle", author: "Shirley Jackson", price: 8.99, image: "wehavealways.jpg", category: "Horror" },
+  { id: 33, title: "Bird Box", author: "Josh Malerman", price: 11.00, image: "birdbox.jpg", category: "Horror" },
+  { id: 34, title: "How to Kill a Guy in Ten Dates", author: "Lisa Smith", price: 10.50, image: "howtok.jpg", category: "Horror" },
+  { id: 35, title: "The Body", author: "Stephen King", price: 15.00, image: "thebody.jpg", category: "Horror" },
+  { id: 36, title: "Icebreaker", author: "Hannah Grace", price: 15.99, image: "icebreaker.jpg", category: "Romance" },
+  { id: 37, title: "The Spanish Love Deception", author: "Elena Armas", price: 16.99, image: "spanishl.jpg", category: "Romance" },
+  { id: 38, title: "Me Before You", author: "Jojo Moyes", price: 17.60, image: "mebeforeyou.jpg", category: "Romance" },
+  { id: 39, title: "To All the Boys I have Loved Before", author: "Jenny Han", price: 13.99, image: "toalltheboys.jpg", category: "Romance" },
+  { id: 40, title: "Racing Hearts", author: "Sarah Smith", price: 11.99, image: "racingh.jpg", category: "Romance" },
+  { id: 41, title: "And Now, Back to You", author: "Emma Brown", price: 12.00, image: "backtoyou.jpg", category: "Romance" }
+];
+
+function getBookById(id) {
+  return BOOKS_DB.find(b => b.id == id);
+}
+
+function searchBooksDB(query) {
+  query = query.toLowerCase();
+  return BOOKS_DB.filter(book =>
+    book.title.toLowerCase().includes(query) ||
+    book.author.toLowerCase().includes(query) ||
+    book.category.toLowerCase().includes(query)
+  );
+}
+
+// 1. DÉCLARATION DES VARIABLES 
+// -- Barre de navigation --
+let logoMain = document.getElementById("logo-main");
+let navHome = document.getElementById("nav-home");
+let navCategories = document.getElementById("nav-categories");
+let navAbout = document.getElementById("nav-about");
+let navContact = document.getElementById("nav-contact");
+let navFavorites = document.getElementById("nav-favorites");
+let navCart = document.getElementById("nav-cart");
+let mainAuthLink = document.getElementById("main-auth-link");
+
+// -- Page d'accueil --
+let btnDiscover = document.getElementById("btn-discover");
+let btnLearnMore = document.getElementById("btn-learn-more");
+
+// -- Catégories --
+let catScifi = document.getElementById("cat-scifi");
+let catMystery = document.getElementById("cat-mystery");
+let catHistory = document.getElementById("cat-history");
+let catHorror = document.getElementById("cat-horror");
+let catRomance = document.getElementById("cat-romance");
+let catBiography = document.getElementById("cat-biography");
+
+// -- Recherche --
+let searchInput = document.getElementById("search-input");
+let btnSearch = document.getElementById("btn-search");
+
+// -- Auth (connexion) --
+let tabLogin = document.getElementById("tab-login");
+let tabRegister = document.getElementById("tab-register");
+let btnLogin = document.getElementById("btn-login");
+let btnRegister = document.getElementById("btn-register");
+let loginEmail = document.getElementById("login-email");
+let loginPassword = document.getElementById("login-password");
+let regUsername = document.getElementById("reg-username");
+let regEmail = document.getElementById("reg-email");
+let regPassword = document.getElementById("reg-password");
+
+// -- Boutons "Back to Home" --
+let backHomemore = document.getElementById("back-homemore");
+let backAbout = document.getElementById("back-about");
+let backAuth = document.getElementById("back-auth");
+let backFavorites = document.getElementById("back-favorites");
+let backCart = document.getElementById("back-cart");
+
+// -- Sous-pages navigation --
+let navHomemoreHome = document.getElementById("nav-homemore-home");
+let navHomemoreAuth = document.getElementById("nav-homemore-auth");
+let navAboutHome = document.getElementById("nav-about-home");
+let navAboutAuth = document.getElementById("nav-about-auth");
+let navAuthHome = document.getElementById("nav-auth-home");
+let navFavoritesHome = document.getElementById("nav-favorites-home");
+let navFavoritesLogout = document.getElementById("nav-favorites-logout");
+let navCartHome = document.getElementById("nav-cart-home");
+let navCartLogout = document.getElementById("nav-cart-logout");
+
+// -- Catégories : boutons back --
+let backScifi = document.getElementById("back-scifi");
+let backMystery = document.getElementById("back-mystery");
+let backHistory = document.getElementById("back-history");
+let backHorror = document.getElementById("back-horror");
+let backRomance = document.getElementById("back-romance");
+let backBiography = document.getElementById("back-biography");
+
+// -- Logos des catégories --
+let logoScifi = document.getElementById("logo-scifi");
+let logoMystery = document.getElementById("logo-mystery");
+let logoHistory = document.getElementById("logo-history");
+let logoHorror = document.getElementById("logo-horror");
+let logoRomance = document.getElementById("logo-romance");
+let logoBiography = document.getElementById("logo-biography");
+
+// -- Configuration --
+// API_URL no longer needed - using localStorage instead
+// 2. FONCTIONS UTILITAIRES
+function showPage(pageId) {
+  let toutesLesPages = document.querySelectorAll('.page');
+  for (let i = 0; i < toutesLesPages.length; i++) {
+    toutesLesPages[i].classList.remove('active');
+  }
+  let page = document.getElementById(pageId);
+  if (page) {
+    page.classList.add('active');
+  }
+  window.scrollTo(0, 0);
+}
+function scrollToId(id) {
+  let element = document.getElementById(id);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function switchTab(afficher, cacher) {
+  document.getElementById(afficher).style.display = 'block';
+  document.getElementById(cacher).style.display = 'none'; 
+}
+
+function isLoggedIn() {
+  return localStorage.getItem('bookista_user') !== null;
+}
+
+function getUser() {
+  let userStr = localStorage.getItem('bookista_user');
+  if (userStr) {
+    return JSON.parse(userStr);
+  }
+  return null;
+}
+function updateNavUI() {
+  let user = getUser();
+  if (user) {
+    mainAuthLink.textContent = '👤 ' + user.username;
+  } else {
+    mainAuthLink.textContent = '👤 Connexion';
+  }
+}
+
+function logout() {
+  localStorage.removeItem('bookista_user');
+  updateNavUI();
+  showPage('main-page');
+  alert('Déconnecté !');
+}
+// 3. ÉVÉNEMENTS (addEventListener) 
+
+//  Démarrage 
+window.addEventListener("load", function() {
+  updateNavUI();
+});
+
+// -- Navigation principale --
+logoMain.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+navHome.addEventListener("click", function() {
+  showPage('main-page');
+  scrollToId('home');
+});
+
+navCategories.addEventListener("click", function() {
+  showPage('main-page');
+  scrollToId('categories');
+});
+
+navAbout.addEventListener("click", function() {
+  showPage('about-page');
+});
+
+navContact.addEventListener("click", function() {
+  showPage('main-page');
+  scrollToId('contact');
+});
+navFavorites.addEventListener("click", function() {
+  if (!isLoggedIn()) {
+    alert("⚠️ Veuillez vous connecter d'abord !"); 
+    showPage('auth-page');
+  } else {
+    showPage('favorites-page');
+    loadFavorites();
+  }
+});
+
+navCart.addEventListener("click", function() {
+  if (!isLoggedIn()) {
+    alert("⚠️ Veuillez vous connecter d'abord !");
+    showPage('auth-page');
+  } else {
+    showPage('cart-page');
+    loadCart();
+  }
+});
+mainAuthLink.addEventListener("click", function() {
+  if (isLoggedIn()) {
+    logout();
+  } else {
+    showPage('auth-page');
+  }
+});
+// -- Page d'accueil --
+btnDiscover.addEventListener("click", function() {
+  showPage('homemore-page');
+});
+btnLearnMore.addEventListener("click", function() {
+  showPage('about-page');
+});
+// -- Catégories (clic sur les cartes) --
+catScifi.addEventListener("click", function() {
+  showPage('scifi-page');
+});
+catMystery.addEventListener("click", function() {
+  showPage('mystery-page');
+});
+catHistory.addEventListener("click", function() {
+  showPage('history-page');
+});
+catHorror.addEventListener("click", function() {
+  showPage('horror-page');
+});
+
+catRomance.addEventListener("click", function() {
+  showPage('romance-page');
+});
+
+catBiography.addEventListener("click", function() {
+  showPage('biography-page');
+});
+// -- Recherche --
+btnSearch.addEventListener("click", function() {
+  searchBooks();
+});
+searchInput.addEventListener("keypress", function(event) {
+  if (event.key === 'Enter') {
+    searchBooks();
+  }
+});
+//  Onglets Auth 
+tabLogin.addEventListener("click", function() {
+  switchTab('login-tab', 'register-tab');
+});
+tabRegister.addEventListener("click", function() {
+  switchTab('register-tab', 'login-tab');
+});
+//  Boutons "Back to Home" 
+backHomemore.addEventListener("click", function() {
+  showPage('main-page');
+});
+backAbout.addEventListener("click", function() {
+  showPage('main-page');
+});
+backAuth.addEventListener("click", function() {
+  showPage('main-page');
+});
+backFavorites.addEventListener("click", function() {
+  showPage('main-page');
+});
+backCart.addEventListener("click", function() {
+  showPage('main-page');
+});
+// -- Navigation des sous-pages --
+navHomemoreHome.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+navHomemoreAuth.addEventListener("click", function() {
+  showPage('auth-page');
+});
+
+navAboutHome.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+navAboutAuth.addEventListener("click", function() {
+  showPage('auth-page');
+});
+
+navAuthHome.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+navFavoritesHome.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+navFavoritesLogout.addEventListener("click", function() {
+  logout();
+});
+
+navCartHome.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+navCartLogout.addEventListener("click", function() {
+  logout();
+});
+//  Catégories : boutons back
+backScifi.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+backMystery.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+backHistory.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+backHorror.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+backRomance.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+backBiography.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+//  Logos des catégories (retour accueil) 
+logoScifi.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+logoMystery.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+logoHistory.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+logoHorror.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+logoRomance.addEventListener("click", function() {
+  showPage('main-page');
+});
+
+logoBiography.addEventListener("click", function() {
+  showPage('main-page');
+});
+// 4. AUTHENTIFICATION (LOGIN / REGISTER)
+
+btnLogin.addEventListener("click", function() {
+  let email = loginEmail.value;
+  let password = loginPassword.value;
+
+  if (!email || !password) {
+    alert("Veuillez remplir l'email et le mot de passe.");
+    return;
+  }
+
+  let users = JSON.parse(localStorage.getItem('bookista_users') || '[]');
+  let user = users.find(u => u.email === email && u.password === password);
+
+  if (user) {
+    localStorage.setItem('bookista_user', JSON.stringify({
+      username: user.username,
+      email: user.email
+    }));
+    alert('Bienvenue ' + user.username + ' !');
+    updateNavUI();
+    showPage('main-page');
+  } else {
+    alert("Email ou mot de passe incorrect");
+  }
+});
+
+btnRegister.addEventListener("click", function() {
+  let username = regUsername.value;
+  let email = regEmail.value;
+  let password = regPassword.value;
+
+  if (!username || !email || !password) {
+    alert("Remplissez tous les champs.");
+    return;
+  }
+
+  let users = JSON.parse(localStorage.getItem('bookista_users') || '[]');
+
+  if (users.find(u => u.email === email)) {
+    alert("Cet email est deja utilise");
+    return;
+  }
+
+  users.push({ username, email, password });
+  localStorage.setItem('bookista_users', JSON.stringify(users));
+  alert("Compte cree avec succes !");
+  switchTab('login-tab', 'register-tab');
+});
+// 5. PANIER ET FAVORIS 
+
+// Technique avancée : on écoute le CLIC sur TOUTE la grille
+// et on regarde SI c'est un bouton qui a été cliqué
+// Cela évite d'ajouter 36 addEventListener !
+
+document.addEventListener("click", function(event) {
+  let bouton = event.target;
+  
+  // Si on a cliqué sur un bouton "Buy now"
+  if (bouton.getAttribute('data-action') === 'cart') {
+    let bookId = bouton.getAttribute('data-book');
+    addToCart(bookId);
+  }
+  
+  // Si on a cliqué sur un bouton "Favori"
+  if (bouton.getAttribute('data-action') === 'fav') {
+    let bookId = bouton.getAttribute('data-book');
+    addToFavorites(bookId);
+  }
+});
+// 6. FONCTIONS SERVEUR (PANIER / FAVORIS / RECHERCHE)
+function addToCart(bookId) {
+  if (!isLoggedIn()) {
+    alert("Connectez-vous d'abord pour ajouter au panier !");
+    showPage('auth-page');
+    return;
+  }
+
+  let cart = JSON.parse(localStorage.getItem('bookista_cart') || '[]');
+  let existing = cart.find(item => item.id == bookId);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    let book = getBookById(bookId);
+    if (book) {
+      cart.push({
+        id: book.id,
+        title: book.title,
+        author: book.author,
+        price: book.price,
+        image: book.image,
+        quantity: 1
+      });
+    }
+  }
+
+  localStorage.setItem('bookista_cart', JSON.stringify(cart));
+  alert("Ajoute au panier !");
+}
+
+function addToFavorites(bookId) {
+  if (!isLoggedIn()) {
+    alert("Connectez-vous d'abord pour ajouter aux favoris !");
+    showPage('auth-page');
+    return;
+  }
+
+  let favs = JSON.parse(localStorage.getItem('bookista_favorites') || '[]');
+
+  if (!favs.find(f => f.id == bookId)) {
+    let book = getBookById(bookId);
+    if (book) {
+      favs.push({
+        id: book.id,
+        title: book.title,
+        author: book.author,
+        price: book.price,
+        image: book.image
+      });
+    }
+  }
+
+  localStorage.setItem('bookista_favorites', JSON.stringify(favs));
+  alert("Ajoute aux favoris !");
+}
+
+function loadCart() {
+  let livres = JSON.parse(localStorage.getItem('bookista_cart') || '[]');
+  let container = document.getElementById('cart-list');
+  let totalEl = document.getElementById('cart-total');
+
+  if (!livres || livres.length === 0) {
+    container.innerHTML = '<p style="color:var(--text-light)">Votre panier est vide.</p>';
+    if (totalEl) totalEl.textContent = "";
+    return;
+  }
+
+  let total = 0;
+  let html = '';
+
+  for (let i = 0; i < livres.length; i++) {
+    let livre = livres[i];
+    total = total + (parseFloat(livre.price) * parseInt(livre.quantity));
+
+    html = html + `
+    <div style="display:flex;align-items:center;gap:16px;padding:16px;border-bottom:1px solid #E8D8C6;">
+      <img src="img/${livre.image}" style="width:60px;height:90px;object-fit:cover;border-radius:4px;">
+      <div style="flex:1;">
+        <strong>${livre.title}</strong><br>
+        <span style="color:var(--text-light)">${livre.author}</span><br>
+        <span style="color:var(--gold);font-weight:700;">$${livre.price} x ${livre.quantity}</span>
+      </div>
+      <button class="btn-remove-cart" data-remove="cart" data-book="${livre.id}" style="background:#c0392b;width:auto;padding:8px 14px;color:white;border:none;border-radius:4px;cursor:pointer;">🗑</button>
+    </div>`;
+  }
+  container.innerHTML = html;
+  if (totalEl) totalEl.textContent = 'Total : $' + total.toFixed(2);
+}
+
+function loadFavorites() {
+  let livres = JSON.parse(localStorage.getItem('bookista_favorites') || '[]');
+  let container = document.getElementById('favorites-list');
+
+  if (!livres || livres.length === 0) {
+    container.innerHTML = '<p style="color:var(--text-light)">Aucun favori.</p>';
+    return;
+  }
+
+  let html = '';
+  for (let i = 0; i < livres.length; i++) {
+    let livre = livres[i];
+    html = html + `
+    <div class="cat-card" style="text-align:center;">
+      <img src="img/${livre.image}" style="width:100px;height:150px;object-fit:cover;border-radius:4px;margin-bottom:10px;">
+      <h3>${livre.title}</h3>
+      <p>$${livre.price}</p>
+      <button class="btn-remove-fav" data-remove="fav" data-book="${livre.id}" style="background:#c0392b;color:white;border:none;padding:8px 14px;border-radius:4px;cursor:pointer;">🗑 Retirer</button>
+    </div>`;
+  }
+
+  container.innerHTML = html;
+}
+// Gestion des suppressions (panier et favoris)
+document.addEventListener("click", async function(event) {
+  let bouton = event.target;
+  
+  if (bouton.getAttribute('data-remove') === 'cart') {
+    let bookId = bouton.getAttribute('data-book');
+    await fetch(API_URL + '/cart.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'remove',
+        book_id: bookId
+      })
+    });
+    loadCart();
+  }
+  
+  if (bouton.getAttribute('data-remove') === 'fav') {
+    let bookId = bouton.getAttribute('data-book');
+    await fetch(API_URL + '/favorites.php', {
+      method: 'POST', 
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'remove',
+        book_id: bookId
+      })
+    });
+    loadFavorites();
+  }
+});
+function searchBooks() {
+  let recherche = document.getElementById('search-input').value;
+
+  if (!recherche) {
+    return;
+  }
+
+  let livres = searchBooksDB(recherche);
+  let container = document.getElementById('search-results');
+
+  if (!livres || livres.length === 0) {
+    container.innerHTML = '<p>Aucun resultat.</p>';
+    return;
+  }
+
+  let html = '';
+  for (let i = 0; i < livres.length; i++) {
+    let livre = livres[i];
+    html = html + `
+    <div class="cat-card">
+      <img src="img/${livre.image}" style="width:100px;height:150px;object-fit:cover;">
+      <h3>${livre.title}</h3>
+      <p>$${livre.price}</p>
+      <button class="btn-buy" data-action="cart" data-book="${livre.id}">Panier</button>
+    </div>`;
+  }
+
+  container.innerHTML = html;
+}
+</script>
+</body>
+</html>
